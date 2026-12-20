@@ -1,0 +1,28 @@
+{
+  "assignmentNumber": 4209,
+  "project": "Equipment Rental",
+  "namespace": "scm-4209",
+
+  "initialCapacity": 4229,
+
+  "resources": [
+    {
+      "id": "4209-R1",
+      "capacity": 4229
+    },
+    {
+      "id": "4209-R2",
+      "capacity": 4234
+    },
+    {
+      "id": "4209-R3",
+      "capacity": 4239
+    }
+  ],
+
+  "businessRule": {
+    "minDays": 1,
+    "maxDays": 4,
+    "creditCalculation": "quantity * days"
+  }
+}

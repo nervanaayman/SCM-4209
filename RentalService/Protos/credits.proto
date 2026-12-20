@@ -1,0 +1,46 @@
+
+syntax = "proto3";
+
+option csharp_namespace = "CreditsService";
+
+package credits;
+
+service Credits {
+  rpc Reserve (ReserveRequest) returns (CreditsResponse);
+  rpc Adjust (AdjustRequest) returns (CreditsResponse);
+  rpc Release (ReleaseRequest) returns (CreditsResponse);
+  rpc GetAvailability (AvailabilityRequest) returns (AvailabilityResponse);
+}
+
+message ReserveRequest {
+  string resource_id = 1;
+  string transaction_id = 2;
+  int32 credits = 3;
+}
+
+message AdjustRequest {
+  string resource_id = 1;
+  string transaction_id = 2;
+  int32 new_credits = 3;
+}
+
+message ReleaseRequest {
+  string resource_id = 1;
+  string transaction_id = 2;
+}
+
+message AvailabilityRequest {
+  string resource_id = 1;
+}
+
+message CreditsResponse {
+  bool success = 1;
+  string message = 2;
+  int32 available_credits = 3;
+}
+
+message AvailabilityResponse {
+  bool success = 1;
+  string message = 2;
+  int32 available_credits = 3;
+}
