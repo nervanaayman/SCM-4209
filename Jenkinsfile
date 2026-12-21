@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+    KUBECONFIG = 'C:\\Users\\nerva\\.kube\\config'
+}
+
     options {
         timestamps()
     }
