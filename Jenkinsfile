@@ -32,11 +32,11 @@ pipeline {
 }
 
         stage('Build Docker Images') {
-            steps {
-                bat 'docker build -t scm4209-creditsservice:v1 -f CreditsService/Dockerfile CreditsService'
-                bat 'docker build -t scm4209-rentalservice:v1 -f RentalService/Dockerfile RentalService'
-            }
-        }
+    steps {
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t scm4209-creditsservice:v1 -f CreditsService/Dockerfile CreditsService'
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t scm4209-rentalservice:v1 -f RentalService/Dockerfile RentalService'
+    }
+}
 
         stage('Deploy to Kubernetes') {
             steps {
