@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rentalservice
+  namespace: scm-4209
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rentalservice
+  template:
+    metadata:
+      labels:
+        app: rentalservice
+    spec:
+      containers:
+        - name: rentalservice
+          image: scm4209-rentalservice:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5202
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Development
+            - name: ASPNETCORE_URLS
+              value: http://+:5202
+            - name: CreditsService__Address
+              value: http://creditsservice:5103
+            - name: Jwt__Key
+              valueFrom:
+                secretKeyRef:
+                  name: jwt-secret
+                  key: Jwt__Key
+            - name: Jwt__Issuer
+              value: SCM4209
+            - name: Jwt__Audience
+              value: SCM4209Users
+            - name: Jwt__ExpiryMinutes
+              value: "60"

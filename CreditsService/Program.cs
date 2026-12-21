@@ -5,12 +5,12 @@ using CreditsService.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(options =>
 {
-    options.ListenLocalhost(5102, listen =>
+    options.ListenAnyIP(5102, listen =>
     {
         listen.Protocols = HttpProtocols.Http1;
     });
 
-    options.ListenLocalhost(5103, listen =>
+    options.ListenAnyIP(5103, listen =>
     {
         listen.Protocols = HttpProtocols.Http2;
     });

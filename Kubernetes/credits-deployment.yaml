@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: creditsservice
+  namespace: scm-4209
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: creditsservice
+  template:
+    metadata:
+      labels:
+        app: creditsservice
+    spec:
+      containers:
+        - name: creditsservice
+          image: scm4209-creditsservice:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5102
+            - containerPort: 5103
