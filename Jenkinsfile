@@ -39,17 +39,19 @@ pipeline {
 }
 
         stage('Deploy to Kubernetes') {
-            steps {
-                bat 'kind load docker-image scm4209-creditsservice:v1 scm4209-rentalservice:v1'
-                bat 'kubectl apply -f Kubernetes/namespace.yaml'
-                bat 'kubectl apply -f Kubernetes/credits-deployment.yaml'
-                bat 'kubectl apply -f Kubernetes/credits-service.yaml'
-                bat 'kubectl apply -f Kubernetes/rental-deployment.yaml'
-                bat 'kubectl apply -f Kubernetes/rental-service.yaml'
-                bat 'kubectl rollout status deployment/creditsservice -n scm-4209'
-                bat 'kubectl rollout status deployment/rentalservice -n scm-4209'
-            }
-        }
+    steps {
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" apply -f Kubernetes/namespace.yaml'
+
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" apply -f Kubernetes/credits-deployment.yaml'
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" apply -f Kubernetes/credits-service.yaml'
+
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" apply -f Kubernetes/rental-deployment.yaml'
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" apply -f Kubernetes/rental-service.yaml'
+
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" rollout status deployment/creditsservice -n scm-4209'
+        bat '"C:\\Users\\nerva\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" rollout status deployment/rentalservice -n scm-4209'
+    }
+}
     }
 
     post {
